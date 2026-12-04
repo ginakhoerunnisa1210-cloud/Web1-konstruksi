@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') - TUKANG AJA Admin</title>
+    <title>@yield('title', 'Dashboard') - {{ $companyProfile?->company_name ?: 'RAKIT RUANG' }} Admin</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
     <header class="border-b border-slate-200 bg-white">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-            <a class="text-lg font-bold tracking-tight text-blue-900" href="{{ route('admin.dashboard') }}">TUKANG AJA <span class="text-sm font-medium text-slate-500">Admin</span></a>
+            <a class="text-lg font-bold tracking-tight text-blue-900" href="{{ route('admin.dashboard') }}">{{ $companyProfile?->company_name ?: 'RAKIT RUANG' }} <span class="text-sm font-medium text-slate-500">Admin</span></a>
             <nav class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium" aria-label="Navigasi dashboard">
                 <a class="hover:text-blue-800" href="{{ route('admin.dashboard') }}">Dashboard</a>
                 <a class="hover:text-blue-800" href="{{ route('admin.inquiries.index') }}">Pesan masuk</a>

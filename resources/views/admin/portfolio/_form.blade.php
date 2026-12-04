@@ -22,7 +22,7 @@
     <label class="grid gap-2 font-semibold">Tanggal proyek <span class="font-normal text-slate-500">Opsional</span>
         <input class="w-fit rounded-lg border border-slate-300 px-4 py-3 font-normal" name="project_date" type="date" value="{{ old('project_date', isset($portfolio->project_date) ? $portfolio->project_date->toDateString() : '') }}">
     </label>
-    @if ($isEditing && $portfolio->image_path)<img class="h-48 w-fit rounded-lg object-cover" src="{{ Storage::disk('public')->url($portfolio->image_path) }}" alt="Gambar {{ $portfolio->title }}">@endif
+    @if ($isEditing && $portfolio->image_path && Storage::disk('public')->exists($portfolio->image_path))<img class="h-48 w-fit rounded-lg object-cover" src="{{ route('public-media.show', ['directory' => dirname($portfolio->image_path), 'filename' => basename($portfolio->image_path)]) }}" alt="Gambar {{ $portfolio->title }}">@endif
     <label class="grid gap-2 font-semibold">Gambar proyek <span class="font-normal text-slate-500">JPEG, PNG, atau WebP, maksimal 5 MB</span>
         <input class="rounded-lg border border-slate-300 px-4 py-3 font-normal" name="image" type="file" accept="image/jpeg,image/png,image/webp">
     </label>

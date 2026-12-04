@@ -8,9 +8,14 @@ use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Auth\AdminAuthenticatedSessionController;
 use App\Http\Controllers\ProjectInquiryController;
 use App\Http\Controllers\PublicCompanyProfileController;
+use App\Http\Controllers\PublicMediaController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicCompanyProfileController::class, 'home'])->name('home');
+Route::get('/media/{directory}/{filename}', [PublicMediaController::class, 'show'])
+    ->whereIn('directory', ['company', 'services', 'portfolio'])
+    ->where('filename', '[A-Za-z0-9][A-Za-z0-9._-]*')
+    ->name('public-media.show');
 
 Route::get('/tentang-kami', [PublicCompanyProfileController::class, 'about'])
     ->name('company-profile.tentang-kami');

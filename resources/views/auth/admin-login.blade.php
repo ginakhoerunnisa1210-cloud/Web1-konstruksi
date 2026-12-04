@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Login Admin - TUKANG AJA</title>
+    <title>Login Admin - RAKIT RUANG</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-10 text-slate-900">
     <main class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-7 shadow-lg sm:p-9">
         <a class="text-sm font-semibold text-blue-800 hover:underline" href="{{ route('home') }}">← Kembali ke website</a>
-        <p class="mt-8 text-sm font-bold uppercase tracking-[.2em] text-amber-700">TUKANG AJA</p>
+        <p class="mt-8 text-sm font-bold uppercase tracking-[.2em] text-amber-700">RAKIT RUANG</p>
         <h1 class="mt-2 text-3xl font-bold">Masuk Admin</h1>
         <p class="mt-2 text-slate-600">Gunakan akun admin yang dibuat melalui perintah Artisan. Tidak tersedia pendaftaran publik.</p>
         @if (session('status'))

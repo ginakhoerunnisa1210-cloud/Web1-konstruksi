@@ -1,7 +1,7 @@
 <footer class="bg-inverse-surface py-12 text-inverse-on-surface">
     <div class="mx-auto grid max-w-7xl gap-10 px-6 md:grid-cols-3 md:px-10">
         <div>
-            <a class="text-xl font-bold text-surface" href="{{ route('home') }}">{{ $companyProfile?->company_name ?: 'TUKANG AJA' }}</a>
+            <a class="text-xl font-bold text-surface" href="{{ route('home') }}">{{ $companyProfile?->company_name ?: 'RAKIT RUANG' }}</a>
             <p class="mt-4 max-w-sm leading-relaxed text-surface-variant">{{ $companyProfile?->description ?: 'Deskripsi perusahaan belum diisi Admin.' }}</p>
         </div>
         <div>
@@ -29,7 +29,7 @@
         </div>
     </div>
     <div class="mx-auto mt-10 flex max-w-7xl flex-col items-center justify-between gap-3 border-t border-surface/20 px-6 pt-6 sm:flex-row md:px-10">
-        <p class="text-sm text-surface-variant">© {{ now()->year }} {{ $companyProfile?->company_name ?: 'TUKANG AJA' }}</p>
+        <p class="text-sm text-surface-variant">© {{ now()->year }} {{ $companyProfile?->company_name ?: 'RAKIT RUANG' }}</p>
         <a class="text-xs text-surface-variant transition-colors hover:text-surface hover:underline" href="{{ route('admin.login') }}">Admin Login</a>
     </div>
 </footer>

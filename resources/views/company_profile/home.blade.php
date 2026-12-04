@@ -10,7 +10,7 @@
         </div>
         <div class="relative mx-auto grid max-w-7xl gap-10 px-6 py-20 md:px-10 lg:grid-cols-2 lg:items-center lg:py-28">
             <div>
-                <p class="mb-4 font-label-md text-label-md uppercase tracking-[.2em] text-secondary-fixed">TUKANG AJA</p>
+                <p class="mb-4 font-label-md text-label-md uppercase tracking-[.2em] text-secondary-fixed">{{ $companyProfile?->company_name ?: 'RAKIT RUANG' }}</p>
                 <h1 class="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">{{ $companyProfile?->tagline ?: 'Beranda perusahaan' }}</h1>
                 <p class="mt-6 max-w-2xl text-lg leading-relaxed text-on-primary/80">
                     {{ $companyProfile?->description ?: 'Informasi resmi perusahaan belum dilengkapi. Admin dapat mengisinya melalui Pengaturan Profil.' }}
@@ -22,7 +22,7 @@
             </div>
             <div class="rounded-2xl border border-on-primary/15 bg-on-primary/5 p-7 backdrop-blur">
                 <p class="text-sm font-semibold uppercase tracking-wider text-secondary-fixed">Informasi perusahaan</p>
-                <h2 class="mt-3 text-2xl font-bold">{{ $companyProfile?->company_name ?: 'TUKANG AJA' }}</h2>
+                <h2 class="mt-3 text-2xl font-bold">{{ $companyProfile?->company_name ?: 'RAKIT RUANG' }}</h2>
                 <p class="mt-3 leading-relaxed text-on-primary/75">
                     {{ $companyProfile?->about ?: 'Profil dan informasi resmi perusahaan belum diisi Admin.' }}
                 </p>
@@ -45,8 +45,8 @@
             <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($services as $service)
                     <article class="overflow-hidden rounded-xl border border-outline-variant/50 bg-surface-container-lowest shadow-sm">
-                        @if ($service->image_path)
-                            <img class="h-48 w-full object-cover" src="{{ Storage::disk('public')->url($service->image_path) }}" alt="{{ $service->name }}">
+                        @if ($service->image_path && Storage::disk('public')->exists($service->image_path))
+                            <img class="h-48 w-full object-cover" src="{{ route('public-media.show', ['directory' => dirname($service->image_path), 'filename' => basename($service->image_path)]) }}" alt="{{ $service->name }}">
                         @endif
                         <div class="p-6">
                             @if ($service->category)
@@ -76,8 +76,8 @@
                 <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($portfolios as $project)
                         <article class="overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm">
-                            @if ($project->image_path)
-                                <img class="h-48 w-full object-cover" src="{{ Storage::disk('public')->url($project->image_path) }}" alt="{{ $project->title }}">
+                            @if ($project->image_path && Storage::disk('public')->exists($project->image_path))
+                                <img class="h-48 w-full object-cover" src="{{ route('public-media.show', ['directory' => dirname($project->image_path), 'filename' => basename($project->image_path)]) }}" alt="{{ $project->title }}">
                             @endif
                             <div class="p-6">
                                 @if ($project->category)

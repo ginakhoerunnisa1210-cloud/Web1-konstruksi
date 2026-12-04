@@ -20,8 +20,8 @@
             <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($services as $service)
                     <article class="overflow-hidden rounded-2xl border border-outline-variant/50 bg-surface-container-lowest shadow-sm">
-                        @if ($service->image_path)
-                            <img class="h-56 w-full object-cover" src="{{ Storage::disk('public')->url($service->image_path) }}" alt="{{ $service->name }}">
+                        @if ($service->image_path && Storage::disk('public')->exists($service->image_path))
+                            <img class="h-56 w-full object-cover" src="{{ route('public-media.show', ['directory' => dirname($service->image_path), 'filename' => basename($service->image_path)]) }}" alt="{{ $service->name }}">
                         @else
                             <div class="flex h-40 items-center justify-center bg-surface-container-low text-primary" aria-hidden="true">
                                 <span class="material-symbols-outlined text-5xl">construction</span>

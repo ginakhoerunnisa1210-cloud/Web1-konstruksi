@@ -9,7 +9,7 @@
     @csrf
     @method('PUT')
     <label class="grid gap-2 font-semibold">Nama perusahaan
-        <input class="rounded-lg border border-slate-300 px-4 py-3 font-normal" name="company_name" value="{{ old('company_name', $settings->company_name ?: 'TUKANG AJA') }}" maxlength="255" required>
+        <input class="rounded-lg border border-slate-300 px-4 py-3 font-normal" name="company_name" value="{{ old('company_name', $settings->company_name ?: 'RAKIT RUANG') }}" maxlength="255" required>
     </label>
     <label class="grid gap-2 font-semibold">Tagline resmi <span class="font-normal text-slate-500">Opsional</span>
         <input class="rounded-lg border border-slate-300 px-4 py-3 font-normal" name="tagline" value="{{ old('tagline', $settings->tagline) }}" maxlength="255">
@@ -20,7 +20,11 @@
     <label class="grid gap-2 font-semibold">Tentang perusahaan
         <textarea class="rounded-lg border border-slate-300 px-4 py-3 font-normal" name="about" rows="6" maxlength="10000">{{ old('about', $settings->about) }}</textarea>
     </label>
-    @if ($settings->logo_path)<img class="h-20 w-fit object-contain" src="{{ Storage::disk('public')->url($settings->logo_path) }}" alt="Logo perusahaan">@endif
+    @if ($settings->logo_path && Storage::disk('public')->exists($settings->logo_path))
+        <img class="h-20 w-fit object-contain" src="{{ route('public-media.show', ['directory' => dirname($settings->logo_path), 'filename' => basename($settings->logo_path)]) }}" alt="Logo perusahaan">
+    @elseif ($settings->logo_path)
+        <p class="text-sm text-amber-800" role="status">File logo tidak ditemukan di penyimpanan. Unggah ulang logo untuk menampilkannya.</p>
+    @endif
     <label class="grid gap-2 font-semibold">Logo <span class="font-normal text-slate-500">JPEG, PNG, atau WebP, maksimal 5 MB</span>
         <input class="rounded-lg border border-slate-300 px-4 py-3 font-normal" name="logo" type="file" accept="image/jpeg,image/png,image/webp">
     </label>

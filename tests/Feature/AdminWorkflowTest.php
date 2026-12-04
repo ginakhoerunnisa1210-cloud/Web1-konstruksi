@@ -132,9 +132,17 @@ class AdminWorkflowTest extends TestCase
         $oldImage = $service->image_path;
         $this->assertNotNull($oldImage);
         Storage::disk('public')->assertExists($oldImage);
+        $imageUrl = route('public-media.show', [
+            'directory' => 'services',
+            'filename' => basename($oldImage),
+        ]);
+        $this->get(route('admin.services.edit', $service))
+            ->assertOk()
+            ->assertSee($imageUrl, false);
         $this->get(route('company-profile.layanan'))
             ->assertOk()
-            ->assertSee('Pekerjaan Contoh');
+            ->assertSee('Pekerjaan Contoh')
+            ->assertSee($imageUrl, false);
 
         $this->put(route('admin.services.update', $service), [
             'name' => 'Pekerjaan Diperbarui',
@@ -174,11 +182,21 @@ class AdminWorkflowTest extends TestCase
             'supporting_information' => 'Informasi tambahan uji.',
             'image' => UploadedFile::fake()->image('proyek.png'),
             'status' => 'draft',
-        ])->assertRedirect(route('admin.portfolio.index'));
+        ])->assertRedirect(route('admin.portfolio.index'))
+            ->assertSessionHas('success', 'Proyek berhasil disimpan sebagai draft. Ubah status ke Terpublikasi agar tampil di website.');
 
         $project = Portfolio::query()->where('slug', 'proyek-uji')->firstOrFail();
+        $this->assertSame('draft', $project->status);
         Storage::disk('public')->assertExists($project->image_path);
+        $imageUrl = route('public-media.show', [
+            'directory' => 'portfolio',
+            'filename' => basename($project->image_path),
+        ]);
+        $this->get(route('admin.portfolio.edit', $project))
+            ->assertOk()
+            ->assertSee($imageUrl, false);
         $this->get(route('company-profile.portofolio'))->assertDontSee('Proyek Uji');
+        $this->get(route('home'))->assertOk()->assertDontSee('Proyek Uji');
 
         $this->put(route('admin.portfolio.update', $project), [
             'title' => 'Proyek Uji',
@@ -186,26 +204,64 @@ class AdminWorkflowTest extends TestCase
             'description' => 'Deskripsi proyek uji.',
             'location' => 'Lokasi uji',
             'status' => 'published',
-        ])->assertRedirect(route('admin.portfolio.index'));
+        ])->assertRedirect(route('admin.portfolio.index'))
+            ->assertSessionHas('success', 'Proyek berhasil diperbarui dan tampil di website.');
 
         $this->get(route('company-profile.portofolio'))
             ->assertOk()
             ->assertSee('Proyek Uji')
-            ->assertSee('Lokasi uji');
+            ->assertSee('Lokasi uji')
+            ->assertSee($imageUrl, false);
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Proyek Uji')
+            ->assertSee($imageUrl, false);
 
         $this->delete(route('admin.portfolio.destroy', $project))
             ->assertRedirect(route('admin.portfolio.index'));
 
         $this->assertDatabaseMissing('portfolios', ['id' => $project->id]);
+        Storage::disk('public')->assertMissing($project->image_path);
+        $this->get(route('company-profile.portofolio'))->assertDontSee('Proyek Uji');
+        $this->get(route('home'))->assertDontSee('Proyek Uji');
+    }
+
+    public function test_new_published_portfolio_is_visible_on_home_and_portfolio_pages(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+
+        $this->post(route('admin.portfolio.store'), [
+            'title' => 'Proyek Terpublikasi',
+            'slug' => 'proyek-terpublikasi',
+            'description' => 'Deskripsi proyek terpublikasi.',
+            'status' => 'published',
+        ])->assertRedirect(route('admin.portfolio.index'))
+            ->assertSessionHas('success', 'Proyek berhasil ditambahkan dan langsung tampil di website.');
+
+        $this->assertDatabaseHas('portfolios', [
+            'slug' => 'proyek-terpublikasi',
+            'status' => 'published',
+        ]);
+
+        foreach (['home', 'company-profile.portofolio'] as $routeName) {
+            $this->get(route($routeName))
+                ->assertOk()
+                ->assertSee('Proyek Terpublikasi');
+        }
     }
 
     public function test_admin_can_update_company_profile_and_public_pages_reflect_it(): void
     {
         Storage::fake('public');
-        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $admin = User::factory()->create([
+            'email' => 'profile-admin@example.test',
+            'password' => 'profile-test-password',
+            'is_admin' => true,
+        ]);
+        $this->actingAs($admin);
 
         $this->put(route('admin.settings.update'), [
-            'company_name' => 'TUKANG AJA',
+            'company_name' => 'RAKIT RUANG',
             'tagline' => 'Tagline resmi uji',
             'description' => 'Deskripsi resmi uji.',
             'about' => 'Profil resmi uji.',
@@ -223,17 +279,71 @@ class AdminWorkflowTest extends TestCase
         ])->assertRedirect(route('admin.settings.edit'));
 
         $settings = CompanyProfileSetting::query()->firstOrFail();
-        $this->assertSame('TUKANG AJA', $settings->company_name);
+        $this->assertSame('RAKIT RUANG', $settings->company_name);
         Storage::disk('public')->assertExists($settings->logo_path);
+        $logoUrl = route('public-media.show', [
+            'directory' => 'company',
+            'filename' => basename($settings->logo_path),
+        ]);
 
         $this->get(route('home'))
             ->assertOk()
+            ->assertSee('RAKIT RUANG')
             ->assertSee('Tagline resmi uji')
-            ->assertSee('Deskripsi resmi uji.');
+            ->assertSee('Deskripsi resmi uji.')
+            ->assertSee($logoUrl, false);
         $this->get(route('company-profile.kontak'))
             ->assertOk()
             ->assertSee('Alamat uji')
             ->assertSee('resmi@example.test');
+        $this->get(route('company-profile.tentang-kami'))
+            ->assertOk()
+            ->assertSee('Profil resmi uji')
+            ->assertSee('Info publik uji');
+        $this->get(route('admin.settings.edit'))
+            ->assertOk()
+            ->assertSee($logoUrl, false);
+        $this->get($logoUrl)
+            ->assertOk()
+            ->assertHeader('Content-Type', 'image/png')
+            ->assertHeader('X-Content-Type-Options', 'nosniff');
+
+        $this->post(route('admin.logout'))
+            ->assertRedirect(route('admin.login'));
+        $this->assertGuest();
+
+        $this->post(route('admin.login.store'), [
+            'email' => 'profile-admin@example.test',
+            'password' => 'profile-test-password',
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->get(route('admin.settings.edit'))
+            ->assertOk()
+            ->assertSee('RAKIT RUANG')
+            ->assertSee($logoUrl, false);
+    }
+
+    public function test_admin_updates_the_existing_company_profile_record_when_its_id_is_not_one(): void
+    {
+        $settings = CompanyProfileSetting::query()->create(['company_name' => 'Nama sebelumnya']);
+        $settings->forceFill(['id' => 2])->save();
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+
+        $this->put(route('admin.settings.update'), [
+            'company_name' => 'RAKIT RUANG',
+            'tagline' => 'Tagline terbaru',
+        ])->assertRedirect(route('admin.settings.edit'));
+
+        $this->assertDatabaseCount('company_profile_settings', 1);
+        $this->assertDatabaseHas('company_profile_settings', [
+            'id' => 2,
+            'company_name' => 'RAKIT RUANG',
+            'tagline' => 'Tagline terbaru',
+        ]);
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('RAKIT RUANG')
+            ->assertSee('Tagline terbaru');
     }
 
     public function test_company_profile_social_links_must_use_https(): void
@@ -241,7 +351,7 @@ class AdminWorkflowTest extends TestCase
         $this->actingAs(User::factory()->create(['is_admin' => true]));
 
         $this->put(route('admin.settings.update'), [
-            'company_name' => 'TUKANG AJA',
+            'company_name' => 'RAKIT RUANG',
             'instagram_url' => 'javascript:alert(1)',
         ])->assertSessionHasErrors('instagram_url');
 

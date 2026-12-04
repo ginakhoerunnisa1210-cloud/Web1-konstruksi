@@ -14,7 +14,7 @@ class DashboardController extends Controller
 {
     public function __invoke(): View
     {
-        $settings = CompanyProfileSetting::query()->first();
+        $settings = CompanyProfileSetting::current();
         $missingProfileFields = collect([
             'deskripsi perusahaan' => 'description',
             'tentang perusahaan' => 'about',

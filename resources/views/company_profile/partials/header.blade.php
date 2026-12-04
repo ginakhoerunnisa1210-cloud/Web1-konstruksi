@@ -15,13 +15,13 @@
     </div>
     <div class="bg-surface-container-lowest/95 px-6 backdrop-blur-xl">
         <div class="mx-auto flex h-20 max-w-7xl items-center justify-between gap-5">
-            <a class="flex min-w-0 items-center gap-3" href="{{ route('home') }}" aria-label="Beranda {{ $companyProfile?->company_name ?: 'TUKANG AJA' }}">
-                @if ($companyProfile?->logo_path)
-                    <img alt="Logo {{ $companyProfile->company_name }}" class="h-10 w-auto max-w-28 object-contain" src="{{ Storage::disk('public')->url($companyProfile->logo_path) }}">
+            <a class="flex min-w-0 items-center gap-3" href="{{ route('home') }}" aria-label="Beranda {{ $companyProfile?->company_name ?: 'RAKIT RUANG' }}">
+                @if ($companyProfile?->logo_path && Storage::disk('public')->exists($companyProfile->logo_path))
+                    <img alt="Logo {{ $companyProfile->company_name }}" class="h-10 w-auto max-w-28 object-contain" src="{{ route('public-media.show', ['directory' => dirname($companyProfile->logo_path), 'filename' => basename($companyProfile->logo_path)]) }}">
                 @else
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary font-bold text-on-primary">TA</span>
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary font-bold text-on-primary">RR</span>
                 @endif
-                <span class="truncate text-lg font-bold tracking-tight text-primary">{{ $companyProfile?->company_name ?: 'TUKANG AJA' }}</span>
+                <span class="truncate text-lg font-bold tracking-tight text-primary">{{ $companyProfile?->company_name ?: 'RAKIT RUANG' }}</span>
             </a>
             <nav class="hidden items-center gap-7 lg:flex" aria-label="Navigasi utama">
                 <a @class(['font-semibold text-primary' => request()->routeIs('home'), 'text-on-surface-variant hover:text-primary' => ! request()->routeIs('home')]) href="{{ route('home') }}">Beranda</a>

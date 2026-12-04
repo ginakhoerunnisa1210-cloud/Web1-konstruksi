@@ -16,7 +16,7 @@
     <label class="grid gap-2 font-semibold">Deskripsi
         <textarea class="rounded-lg border border-slate-300 px-4 py-3 font-normal" name="description" rows="6" maxlength="10000" required>{{ old('description', $service->description ?? '') }}</textarea>
     </label>
-    @if ($isEditing && $service->image_path)<img class="h-48 w-fit rounded-lg object-cover" src="{{ Storage::disk('public')->url($service->image_path) }}" alt="Gambar {{ $service->name }}">@endif
+    @if ($isEditing && $service->image_path && Storage::disk('public')->exists($service->image_path))<img class="h-48 w-fit rounded-lg object-cover" src="{{ route('public-media.show', ['directory' => dirname($service->image_path), 'filename' => basename($service->image_path)]) }}" alt="Gambar {{ $service->name }}">@endif
     <label class="grid gap-2 font-semibold">Gambar <span class="font-normal text-slate-500">JPEG, PNG, atau WebP, maksimal 5 MB</span>
         <input class="rounded-lg border border-slate-300 px-4 py-3 font-normal" name="image" type="file" accept="image/jpeg,image/png,image/webp">
     </label>

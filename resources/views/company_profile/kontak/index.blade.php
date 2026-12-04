@@ -7,7 +7,7 @@
     <section class="bg-primary text-on-primary">
         <div class="mx-auto max-w-7xl px-6 py-16 md:px-10 lg:py-20">
             <p class="font-label-md text-label-md font-semibold uppercase tracking-[.2em] text-secondary-fixed">Kontak</p>
-            <h1 class="mt-4 text-4xl font-bold md:text-5xl">Hubungi {{ $companyProfile?->company_name ?: 'TUKANG AJA' }}</h1>
+            <h1 class="mt-4 text-4xl font-bold md:text-5xl">Hubungi {{ $companyProfile?->company_name ?: 'RAKIT RUANG' }}</h1>
             <p class="mt-5 max-w-3xl leading-relaxed text-on-primary/80">Informasi kontak yang belum diisi ditandai dengan jelas dan dapat diperbarui Admin.</p>
         </div>
     </section>

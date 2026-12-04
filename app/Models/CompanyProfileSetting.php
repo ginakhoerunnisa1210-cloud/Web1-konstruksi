@@ -23,4 +23,9 @@ class CompanyProfileSetting extends Model
         'tiktok_url',
         'public_information',
     ];
+
+    public static function current(): ?self
+    {
+        return static::query()->orderBy('id')->first();
+    }
 }

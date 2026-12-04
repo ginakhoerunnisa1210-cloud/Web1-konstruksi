@@ -9,10 +9,10 @@ class ExampleTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
-    public function test_homepage_renders_the_tukang_aja_brand(): void
+    public function test_homepage_renders_the_rakit_ruang_brand(): void
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('TUKANG AJA');
+            ->assertSee('RAKIT RUANG');
     }
 }

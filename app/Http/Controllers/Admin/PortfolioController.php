@@ -38,7 +38,11 @@ class PortfolioController extends Controller
         $portfolio = Portfolio::query()->create($data);
         $this->recordActivity($request, 'portfolio.created', $portfolio, 'Proyek portofolio ditambahkan: '.$portfolio->title);
 
-        return redirect()->route('admin.portfolio.index')->with('success', 'Proyek berhasil ditambahkan.');
+        $message = $portfolio->status === 'published'
+            ? 'Proyek berhasil ditambahkan dan langsung tampil di website.'
+            : 'Proyek berhasil disimpan sebagai draft. Ubah status ke Terpublikasi agar tampil di website.';
+
+        return redirect()->route('admin.portfolio.index')->with('success', $message);
     }
 
     public function edit(Portfolio $portfolio): View
@@ -65,7 +69,11 @@ class PortfolioController extends Controller
 
         $this->recordActivity($request, 'portfolio.updated', $portfolio, 'Proyek diperbarui: '.$portfolio->title);
 
-        return redirect()->route('admin.portfolio.index')->with('success', 'Proyek berhasil diperbarui.');
+        $message = $portfolio->status === 'published'
+            ? 'Proyek berhasil diperbarui dan tampil di website.'
+            : 'Perubahan tersimpan. Proyek berstatus draft dan tidak tampil di website.';
+
+        return redirect()->route('admin.portfolio.index')->with('success', $message);
     }
 
     public function destroy(Request $request, Portfolio $portfolio): RedirectResponse

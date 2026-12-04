@@ -32,8 +32,8 @@
             <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="portfolio-grid">
                 @foreach ($portfolios as $project)
                     <article class="portfolio-card overflow-hidden rounded-2xl border border-outline-variant/50 bg-surface-container-lowest shadow-sm" data-category="{{ mb_strtolower($project->category ?? '') }}" data-search="{{ mb_strtolower($project->title.' '.$project->location.' '.$project->category.' '.$project->description) }}">
-                        @if ($project->image_path)
-                            <img class="h-56 w-full object-cover" src="{{ Storage::disk('public')->url($project->image_path) }}" alt="{{ $project->title }}">
+                        @if ($project->image_path && Storage::disk('public')->exists($project->image_path))
+                            <img class="h-56 w-full object-cover" src="{{ route('public-media.show', ['directory' => dirname($project->image_path), 'filename' => basename($project->image_path)]) }}" alt="{{ $project->title }}">
                         @else
                             <div class="flex h-44 items-center justify-center bg-surface-container text-primary" aria-hidden="true"><span class="material-symbols-outlined text-5xl">apartment</span></div>
                         @endif

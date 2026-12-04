@@ -7,7 +7,7 @@
     <section class="bg-primary text-on-primary">
         <div class="mx-auto max-w-7xl px-6 py-16 md:px-10 lg:py-24">
             <p class="font-label-md text-label-md font-semibold uppercase tracking-[.2em] text-secondary-fixed">Profil perusahaan</p>
-            <h1 class="mt-4 max-w-4xl text-4xl font-bold leading-tight md:text-6xl">{{ $companyProfile?->company_name ?: 'TUKANG AJA' }}</h1>
+            <h1 class="mt-4 max-w-4xl text-4xl font-bold leading-tight md:text-6xl">{{ $companyProfile?->company_name ?: 'RAKIT RUANG' }}</h1>
             <p class="mt-6 max-w-3xl text-lg leading-relaxed text-on-primary/80">
                 {{ $companyProfile?->description ?: 'Deskripsi resmi perusahaan belum diisi Admin. Informasi yang belum tersedia tidak ditampilkan sebagai fakta.' }}
             </p>

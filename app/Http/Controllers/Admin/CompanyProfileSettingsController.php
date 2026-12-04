@@ -14,8 +14,8 @@ class CompanyProfileSettingsController extends Controller
 {
     public function edit(): View
     {
-        $settings = CompanyProfileSetting::query()->find(1)
-            ?? new CompanyProfileSetting(['company_name' => 'TUKANG AJA']);
+        $settings = CompanyProfileSetting::current()
+            ?? new CompanyProfileSetting(['company_name' => 'RAKIT RUANG']);
 
         return view('admin.settings.edit', compact('settings'));
     }
@@ -25,8 +25,8 @@ class CompanyProfileSettingsController extends Controller
         $data = $request->validated();
         $logo = $data['logo'] ?? null;
         unset($data['logo']);
-        $settings = CompanyProfileSetting::query()->find(1)
-            ?? new CompanyProfileSetting(['id' => 1, 'company_name' => 'TUKANG AJA']);
+        $settings = CompanyProfileSetting::current()
+            ?? new CompanyProfileSetting(['company_name' => 'RAKIT RUANG']);
         $oldLogo = $settings->logo_path;
 
         if ($logo) {

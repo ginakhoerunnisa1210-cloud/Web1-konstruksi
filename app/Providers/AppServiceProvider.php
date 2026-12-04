@@ -23,13 +23,14 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         ViewFacade::composer([
+            'layouts.admin',
             'company_profile.home',
             'company_profile.tentang_kami.index',
             'company_profile.layanan.index',
             'company_profile.portofolio.index',
             'company_profile.kontak.index',
         ], function (View $view): void {
-            $view->with('companyProfile', CompanyProfileSetting::query()->first());
+            $view->with('companyProfile', CompanyProfileSetting::current());
         });
     }
 }
